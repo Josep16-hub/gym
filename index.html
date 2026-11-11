@@ -191,20 +191,6 @@
       box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
     }
 
-    .routine-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--card-border);
-    }
-    .routine-info strong { display: block; font-size: 1rem; }
-    .routine-info span { font-size: 0.8rem; color: var(--text-dim); }
-    .actions { display: flex; gap: 6px; }
-    .btn-action { border: none; padding: 6px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; cursor: pointer; color: #fff; }
-    .btn-edit { background: var(--accent-blue); color: #000; }
-    .btn-delete { background: var(--accent-red); }
-
     /* ACORDEÓN PLANNING */
     .day-accordion-btn {
       width: 100%;
@@ -229,36 +215,54 @@
     .day-accordion-content { display: none; padding-top: 14px; }
     .day-accordion-content.active { display: block; }
 
-    .exercise-card { background: #0d1322; border: 1px solid #1e293b; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .exercise-card { background: #0d1322; border: 1px solid #1e293b; border-radius: 8px; padding: 16px; margin-bottom: 16px; transition: opacity 0.2s ease; }
+    .exercise-card.skipped { opacity: 0.4; border-color: var(--accent-red); }
+    .exercise-card.skipped input, .exercise-card.skipped button { pointer-events: none; }
+    .exercise-card.skipped .btn-skip-ex { pointer-events: auto; }
+
     .exercise-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
     .exercise-number-title { display: flex; align-items: center; gap: 10px; }
-    .ex-num { border: 1px solid var(--accent-blue); color: var(--accent-blue); width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.9rem; }
+    .ex-num { border: 1px solid var(--accent-blue); color: var(--accent-blue); width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.9rem; border-radius: 4px; }
     .ex-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
     
-    /* BOTÓN MÚSCULO / SOBRECARGA EN CABECERA */
-    .btn-header-easy {
+    /* BOTONES DE CONTROL DE EJERCICIO */
+    .exercise-tools {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .btn-ex-tool {
       background: #111827;
       border: 1px solid #1e293b;
-      color: #334155;
-      font-size: 0.9rem;
-      padding: 4px 8px;
+      color: var(--text-dim);
+      font-size: 0.8rem;
+      width: 28px;
+      height: 28px;
       border-radius: 6px;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       transition: all 0.2s ease;
     }
+    .btn-ex-tool:hover { background: #1e293b; color: #fff; }
     .btn-header-easy.easy {
       background: rgba(168, 85, 247, 0.2);
       border-color: var(--accent-purple);
       color: var(--accent-purple);
       box-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
     }
+    .btn-skip-ex.skipped {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+    }
 
-    .series-counter { border: 1px solid #334155; padding: 2px 8px; font-size: 0.85rem; color: var(--accent-blue); font-weight: bold; }
+    .series-counter { border: 1px solid #334155; padding: 2px 8px; font-size: 0.85rem; color: var(--accent-blue); font-weight: bold; border-radius: 4px; }
     .target-badge { display: inline-block; background: #1e293b; color: var(--accent-blue); padding: 4px 8px; font-size: 0.75rem; font-weight: bold; border-radius: 4px; margin-top: 4px; margin-bottom: 8px; }
     .muscle-badge { display: inline-block; background: rgba(168, 85, 247, 0.2); border: 1px solid var(--accent-purple); color: #d8b4fe; padding: 2px 6px; font-size: 0.7rem; font-weight: bold; border-radius: 4px; margin-left: 6px; }
     .prev-record { font-size: 0.8rem; color: var(--text-dim); margin-bottom: 8px; }
     
-    /* BANNER DE AVISO DE SOBRECARGA PROGRESSIVA */
     .easy-banner {
       background: rgba(168, 85, 247, 0.15);
       border: 1px solid var(--accent-purple);
@@ -315,8 +319,6 @@
     .activity-day-cell.today { border: 2px solid #fff; }
 
     /* CREATINA */
-    .btn-take-creatina { width: 100%; padding: 16px; font-size: 1.1rem; font-weight: bold; border-radius: 10px; border: none; background: var(--accent-green); color: #000; cursor: pointer; }
-    .btn-take-creatina:disabled { background: #1e293b; color: var(--accent-green); border: 1px solid var(--accent-green); }
     .year-grid { display: flex; flex-direction: column; gap: 20px; }
     .month-title { font-size: 0.95rem; color: var(--accent-blue); margin-bottom: 8px; text-transform: capitalize; }
     .month-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
@@ -404,7 +406,6 @@
   <div id="tab-rutina" class="tab-content active">
     <section class="card">
       <h2 id="form-title">Diseñar Sesión de Entrenamiento</h2>
-      <input type="hidden" id="edit-index" value="-1">
       
       <!-- PASO 1: SELECCIÓN DE DÍA -->
       <div class="form-group">
@@ -458,9 +459,7 @@
           <input type="text" id="search-exercise-input" placeholder="Buscar ejercicio por nombre..." oninput="filtrarEjerciciosPorBusqueda()">
         </div>
 
-        <div id="ejercicios-grouped-container">
-          <!-- Se generan dinámicamente divididos por zona muscular -->
-        </div>
+        <div id="ejercicios-grouped-container"></div>
 
         <div style="margin-top: 10px;">
           <div class="chip-btn" id="btn-toggle-custom-ex" onclick="toggleEjercicioCustomManualWizard()" style="display: inline-block; width: 100%; text-align: center;">
@@ -491,12 +490,7 @@
         </div>
       </div>
 
-      <button class="btn-submit" id="btn-save" onclick="guardarEjercicio()">Guardar Ejercicio(s)</button>
-    </section>
-
-    <section class="card">
-      <h2>Ejercicios Configurados</h2>
-      <div id="lista-ejercicios"></div>
+      <button class="btn-submit" id="btn-save" onclick="guardarEjercicio()">Añadir al Planning 🚀</button>
     </section>
   </div>
 
@@ -540,12 +534,6 @@
 
   <!-- PESTAÑA 5: CREATINA -->
   <div id="tab-creatina" class="tab-content">
-    <section class="card" style="text-align: center;">
-      <button class="btn-take-creatina" id="btn-main-creatina" onclick="tomarCreatinaAnual()">
-        Me he tomado la creatina 💊
-      </button>
-    </section>
-
     <section class="card">
       <div class="form-group" style="margin-bottom: 16px;">
         <label for="select-creatina-ano">Seleccionar Año de Seguimiento</label>
@@ -553,9 +541,9 @@
         </select>
       </div>
 
-      <h2>Seguimiento Anual</h2>
+      <h2>Seguimiento Anual de Creatina</h2>
       <p style="font-size: 0.75rem; color: var(--text-dim); margin-bottom: 14px;">
-        👉 Pulsa sobre cualquier día para marcarlo o desmarcarlo manualmente.
+        👉 Pulsa sobre cualquier día para marcarlo o desmarcarlo.
       </p>
       <div class="year-grid" id="year-container"></div>
     </section>
@@ -565,7 +553,7 @@
   <div id="tab-informacion" class="tab-content">
     <section class="card" style="text-align: center;">
       <h2>Información de la App</h2>
-      <div class="info-version-badge">Versión 2.05</div>
+      <div class="info-version-badge">Versión 3.02</div>
 
       <div style="margin-top: 10px;">
         <label style="margin-bottom: 10px; font-weight: bold; color: var(--text);">Copia de Seguridad</label>
@@ -684,12 +672,10 @@
     const NOMBRES_MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
 
     window.onload = function() {
-      renderizarRutinas();
       renderizarPlanning();
       renderizarProgreso();
       poblarSelectorAnosCreatina();
       generarCalendarioAnual();
-      comprobarBotonCreatina();
       renderizarCalendarioActividad();
     };
 
@@ -850,6 +836,15 @@
       if (tab === 'creatina') generarCalendarioAnual();
     }
 
+    function obtenerZonaDeEjercicio(nombreEjercicio) {
+      for (const [zona, lista] of Object.entries(BASE_EJERCICIOS)) {
+        if (lista.map(e => e.toLowerCase()).includes(nombreEjercicio.toLowerCase())) {
+          return [zona];
+        }
+      }
+      return zonasSeleccionadasForm;
+    }
+
     function guardarEjercicio() {
       let dia = diaSeleccionadoForm;
       if (dia === 'CUSTOM_DIA') {
@@ -864,94 +859,20 @@
 
       const series = document.getElementById('series').value;
       const reps = document.getElementById('reps').value;
-      const editIndex = parseInt(document.getElementById('edit-index').value);
 
       if (!dia) return alert('Por favor introduce un día o nombre de sesión.');
       if (zonasSeleccionadasForm.length === 0) return alert('Por favor selecciona al menos una zona muscular.');
       if (ejerciciosFinales.length === 0) return alert('Por favor selecciona al menos un ejercicio.');
       if (!series || !reps) return alert('Rellena las series y reps objetivo.');
 
-      if (editIndex === -1) {
-        ejerciciosFinales.forEach(ej => {
-          rutinas.push({ dia, zonas: [...zonasSeleccionadasForm], ejercicio: ej, series, reps });
-        });
-      } else {
-        rutinas[editIndex] = { dia, zonas: [...zonasSeleccionadasForm], ejercicio: ejerciciosFinales[0], series, reps };
-        document.getElementById('edit-index').value = "-1";
-        document.getElementById('form-title').innerText = "Diseñar Sesión de Entrenamiento";
-        document.getElementById('btn-save').innerText = "Guardar Ejercicio(s)";
-      }
+      ejerciciosFinales.forEach(ej => {
+        const zonaEspecifica = obtenerZonaDeEjercicio(ej);
+        rutinas.push({ dia, zonas: zonaEspecifica, ejercicio: ej, series, reps });
+      });
 
       localStorage.setItem('rutinas_gym', JSON.stringify(rutinas));
       limpiarFormulario();
-      renderizarRutinas();
-      renderizarPlanning();
-    }
-
-    function renderizarRutinas() {
-      const lista = document.getElementById('lista-ejercicios');
-      lista.innerHTML = '';
-      if (rutinas.length === 0) {
-        lista.innerHTML = '<p style="color: var(--text-dim); font-size: 0.9rem;">No has añadido ejercicios aún.</p>';
-        return;
-      }
-      rutinas.forEach((item, index) => {
-        const div = document.createElement('div');
-        div.className = 'routine-item';
-        const zonasText = item.zonas ? item.zonas.join(', ') : 'Varios';
-        div.innerHTML = `
-          <div class="routine-info">
-            <strong>${item.ejercicio} <span class="muscle-badge">${zonasText}</span></strong>
-            <span>${item.dia} — ${item.series} series × ${item.reps} reps</span>
-          </div>
-          <div class="actions">
-            <button class="btn-action btn-edit" onclick="editarEjercicio(${index})">Editar</button>
-            <button class="btn-action btn-delete" onclick="eliminarEjercicio(${index})">Borrar</button>
-          </div>
-        `;
-        lista.appendChild(div);
-      });
-    }
-
-    function editarEjercicio(index) {
-      const item = rutinas[index];
-      
-      diaSeleccionadoForm = item.dia;
-      zonasSeleccionadasForm = item.zonas ? [...item.zonas] : [];
-      ejerciciosSeleccionadosForm = [item.ejercicio];
-
-      document.querySelectorAll('#days-chips-container .chip-btn').forEach(c => {
-        c.classList.toggle('selected', c.innerText.trim() === item.dia);
-      });
-
-      if (!DIAS_SEMANA_DEFAULT.includes(item.dia)) {
-        document.getElementById('chip-custom-btn').classList.add('selected');
-        document.getElementById('group-dia-custom').style.display = 'block';
-        document.getElementById('dia-custom').value = item.dia;
-      }
-
-      document.querySelectorAll('#muscles-chips-container .chip-btn').forEach(c => {
-        const z = c.innerText.trim();
-        c.classList.toggle('muscle-selected', zonasSeleccionadasForm.includes(z));
-      });
-
-      renderizarEjerciciosDesplegadosWizard();
-
-      document.getElementById('series').value = item.series;
-      document.getElementById('reps').value = item.reps;
-      document.getElementById('edit-index').value = index;
-      document.getElementById('form-title').innerText = "Modificar Ejercicio";
-      document.getElementById('btn-save').innerText = "Actualizar Ejercicio";
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function eliminarEjercicio(index) {
-      if (confirm('¿Eliminar ejercicio?')) {
-        rutinas.splice(index, 1);
-        localStorage.setItem('rutinas_gym', JSON.stringify(rutinas));
-        renderizarRutinas();
-        renderizarPlanning();
-      }
+      cambiarTab('planning');
     }
 
     function limpiarFormulario() {
@@ -988,12 +909,41 @@
       }
     }
 
+    function moverEjercicio(globalIndex, direccion) {
+      const nuevoIndice = globalIndex + direccion;
+      if (nuevoIndice < 0 || nuevoIndice >= rutinas.length) return;
+      
+      if (rutinas[globalIndex].dia !== rutinas[nuevoIndice].dia) return;
+
+      const temp = rutinas[globalIndex];
+      rutinas[globalIndex] = rutinas[nuevoIndice];
+      rutinas[nuevoIndice] = temp;
+
+      localStorage.setItem('rutinas_gym', JSON.stringify(rutinas));
+      renderizarPlanning();
+    }
+
+    function eliminarEjercicioPlanning(globalIndex) {
+      if (confirm('¿Eliminar este ejercicio del planning?')) {
+        rutinas.splice(globalIndex, 1);
+        localStorage.setItem('rutinas_gym', JSON.stringify(rutinas));
+        renderizarPlanning();
+      }
+    }
+
+    function toggleSaltarEjercicio(key) {
+      if (!seriesData[key]) return;
+      seriesData[key].skipped = !seriesData[key].skipped;
+      localStorage.setItem('series_gym_data', JSON.stringify(seriesData));
+      renderizarPlanning();
+    }
+
     function renderizarPlanning() {
       const container = document.getElementById('planning-container');
       container.innerHTML = '';
 
       if (rutinas.length === 0) {
-        container.innerHTML = '<div class="card"><p style="color: var(--text-dim);">Añade ejercicios en la pestaña "Rutina" para comenzar.</p></div>';
+        container.innerHTML = '<div class="card"><p style="color: var(--text-dim);">No hay ejercicios en el planning. Ve a la pestaña "Rutina" para añadir sesiones.</p></div>';
         return;
       }
 
@@ -1003,7 +953,7 @@
       });
 
       diasEnRutina.forEach(dia => {
-        const ejerciciosDelDia = rutinas.filter(item => item.dia === dia);
+        const ejerciciosDelDia = rutinas.map((item, idx) => ({ ...item, globalIndex: idx })).filter(item => item.dia === dia);
 
         if (ejerciciosDelDia.length > 0) {
           const isOpen = !!estadoAcordeonDias[dia];
@@ -1037,12 +987,13 @@
             const totalSeries = parseInt(item.series) || 1;
 
             if (!seriesData[key]) {
-              seriesData[key] = { previo: null, easySuggested: false, exerciseEasy: false, sets: Array(totalSeries).fill({ weight: '', reps: '', done: false }) };
+              seriesData[key] = { previo: null, easySuggested: false, exerciseEasy: false, skipped: false, sets: Array(totalSeries).fill({ weight: '', reps: '', done: false }) };
             }
 
+            const isSkipped = seriesData[key].skipped || false;
             let completedCount = seriesData[key].sets.filter(s => s.done).length;
             const card = document.createElement('div');
-            card.className = 'exercise-card';
+            card.className = `exercise-card ${isSkipped ? 'skipped' : ''}`;
 
             let prevText = seriesData[key].previo 
               ? `Último registro: ${seriesData[key].previo.weight} kg × ${seriesData[key].previo.reps} reps (${seriesData[key].previo.fecha})`
@@ -1073,13 +1024,24 @@
 
             const isEasyMarked = seriesData[key].exerciseEasy || false;
             const zonasText = item.zonas ? item.zonas.join(', ') : '';
+
+            const btnUp = exIdx > 0 ? `<button class="btn-ex-tool" onclick="moverEjercicio(${item.globalIndex}, -1)" title="Subir">↑</button>` : '';
+            const btnDown = exIdx < ejerciciosDelDia.length - 1 ? `<button class="btn-ex-tool" onclick="moverEjercicio(${item.globalIndex}, 1)" title="Bajar">↓</button>` : '';
+            const btnDel = `<button class="btn-ex-tool" onclick="eliminarEjercicioPlanning(${item.globalIndex})" title="Borrar ejercicio" style="color:var(--accent-red);">🗑️</button>`;
+
             card.innerHTML = `
               <div class="exercise-card-header">
                 <div class="exercise-number-title">
                   <div class="ex-num">${exIdx + 1}</div>
                   <div class="ex-title">${item.ejercicio}</div>
                 </div>
-                <button class="btn-header-easy ${isEasyMarked ? 'easy' : ''}" onclick="toggleExerciseEasy('${key}')" title="Marcar ejercicio con soltura para subir peso">💪</button>
+                <div class="exercise-tools">
+                  ${btnUp}
+                  ${btnDown}
+                  <button class="btn-ex-tool btn-skip-ex ${isSkipped ? 'skipped' : ''}" onclick="toggleSaltarEjercicio('${key}')" title="Marcar como no disponible / saltar">❌</button>
+                  <button class="btn-ex-tool btn-header-easy ${isEasyMarked ? 'easy' : ''}" onclick="toggleExerciseEasy('${key}')" title="Marcar con soltura para subir peso">💪</button>
+                  ${btnDel}
+                </div>
               </div>
               <div style="display: flex; justify-content: space-between; align-items: center;">
                 <div>
@@ -1137,6 +1099,8 @@
 
       ejercicios.forEach(item => {
         const key = `${item.dia}_${item.ejercicio}`.replace(/\s+/g, '_');
+        if (seriesData[key]?.skipped) return;
+
         const sets = seriesData[key]?.sets || [];
         let maxPesoSet = null;
         let wasEasy = seriesData[key]?.exerciseEasy || false;
@@ -1185,7 +1149,6 @@
       localStorage.setItem('historial_progreso', JSON.stringify(historialProgreso));
       localStorage.setItem('registro_actividad_diario', JSON.stringify(registroDiarioActividad));
 
-      renderizarRutinas();
       renderizarPlanning();
       renderizarProgreso();
       renderizarCalendarioActividad();
@@ -1335,39 +1298,11 @@
       return `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
     }
 
-    function tomarCreatinaAnual() {
-      const hoyISO = obtenerFechaHoyISO();
-      if (!creatinaDias.includes(hoyISO)) creatinaDias.push(hoyISO);
-      else creatinaDias = creatinaDias.filter(d => d !== hoyISO);
-      localStorage.setItem('creatina_dias', JSON.stringify(creatinaDias));
-      comprobarBotonCreatina();
-      generarCalendarioAnual();
-    }
-
     function toggleDiaCreatinaManual(fechaISO) {
       if (creatinaDias.includes(fechaISO)) creatinaDias = creatinaDias.filter(d => d !== fechaISO);
       else creatinaDias.push(fechaISO);
       localStorage.setItem('creatina_dias', JSON.stringify(creatinaDias));
-      comprobarBotonCreatina();
       generarCalendarioAnual();
-    }
-
-    function comprobarBotonCreatina() {
-      const btn = document.getElementById('btn-main-creatina');
-      const hoyISO = obtenerFechaHoyISO();
-      if (creatinaDias.includes(hoyISO)) {
-        btn.disabled = false;
-        btn.innerText = '✓ Creatina tomada hoy (Pulsar para desmarcar) 💊';
-        btn.style.background = 'rgba(34, 197, 94, 0.2)';
-        btn.style.border = '1px solid var(--accent-green)';
-        btn.style.color = 'var(--accent-green)';
-      } else {
-        btn.disabled = false;
-        btn.innerText = 'Me he tomado la creatina 💊';
-        btn.style.background = 'var(--accent-green)';
-        btn.style.border = 'none';
-        btn.style.color = '#000';
-      }
     }
 
     function generarCalendarioAnual(anoSeleccionado) {
@@ -1376,22 +1311,25 @@
       container.innerHTML = '';
 
       let ano = anoSeleccionado ? parseInt(anoSeleccionado) : (selectAno ? parseInt(selectAno.value) : 2026);
-      const mesInicio = (ano === 2026) ? 8 : 0;
+      const mesInicio = 10; // Noviembre (índice 10)
 
-      for (let mes = mesInicio; mes < 12; mes++) {
+      for (let i = 0; i < 12; i++) {
+        let mes = (mesInicio + i) % 12;
+        let anioReal = ano + Math.floor((mesInicio + i) / 12);
+
         const monthBox = document.createElement('div');
         const title = document.createElement('div');
         title.className = 'month-title';
-        title.innerText = `${NOMBRES_MESES[mes]} ${ano}`;
+        title.innerText = `${NOMBRES_MESES[mes]} ${anioReal}`;
         monthBox.appendChild(title);
 
         const daysGrid = document.createElement('div');
         daysGrid.className = 'month-days';
-        const primerDia = new Date(ano, mes, 1).getDay();
-        const totalDias = new Date(ano, mes + 1, 0).getDate();
+        const primerDia = new Date(anioReal, mes, 1).getDay();
+        const totalDias = new Date(anioReal, mes + 1, 0).getDate();
         let offset = primerDia === 0 ? 6 : primerDia - 1;
 
-        for (let i = 0; i < offset; i++) {
+        for (let j = 0; j < offset; j++) {
           const empty = document.createElement('div');
           empty.className = 'year-day empty';
           daysGrid.appendChild(empty);
@@ -1401,7 +1339,7 @@
           const dayEl = document.createElement('div');
           dayEl.className = 'year-day';
           dayEl.innerText = dia;
-          const fechaISO = `${ano}-${String(mes + 1).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+          const fechaISO = `${anioReal}-${String(mes + 1).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
           if (creatinaDias.includes(fechaISO)) dayEl.classList.add('taken');
           if (fechaISO === obtenerFechaHoyISO()) dayEl.classList.add('today');
           dayEl.onclick = () => toggleDiaCreatinaManual(fechaISO);
