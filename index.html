@@ -21,10 +21,217 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; touch-action: manipulation; }
-    body { background-color: var(--bg); color: var(--text); padding: 16px; padding-bottom: 100px; }
+    body { background-color: var(--bg); color: var(--text); padding: 16px; padding-bottom: 40px; overflow-x: hidden; }
 
-    header { text-align: center; margin-bottom: 20px; }
+    /* PANTALLA INICIAL */
+    .start-screen {
+      position: fixed;
+      inset: 0;
+      background: #070a11;
+      z-index: 3500;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px 20px 32px 20px;
+      overflow: hidden;
+      opacity: 1;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .start-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .start-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+      filter: contrast(1.08) saturate(0.95);
+    }
+    .start-gradient-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(7, 10, 17, 0.25) 0%,
+        rgba(7, 10, 17, 0.55) 42%,
+        rgba(7, 10, 17, 0.94) 76%,
+        #070a11 100%
+      );
+      pointer-events: none;
+    }
+    .start-bottom-panel {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .start-quote-box {
+      background: rgba(17, 24, 39, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    }
+    .start-quote-text {
+      font-size: 0.98rem;
+      line-height: 1.45;
+      color: var(--text);
+      font-style: italic;
+      font-weight: 500;
+    }
+    .start-quote-author {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      text-align: right;
+    }
+    .btn-start-routine {
+      width: 100%;
+      background: var(--accent-blue);
+      color: #000;
+      border: none;
+      padding: 15px 18px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .btn-start-routine:active {
+      transform: scale(0.98);
+    }
+
+    header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      min-height: 40px;
+    }
     header h1 { font-size: 1.5rem; color: var(--accent-blue); letter-spacing: 1px; font-weight: 800; }
+
+    .btn-menu-hamburguesa {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-menu-hamburguesa:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    /* MENÚ LATERAL IZQUIERDO */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      z-index: 2500;
+    }
+    .drawer-backdrop.active { display: block; }
+
+    .left-drawer {
+      position: fixed;
+      top: 0;
+      left: -280px;
+      width: 270px;
+      max-width: 82vw;
+      height: 100vh;
+      background: #0d1322;
+      border-right: 1px solid var(--card-border);
+      box-shadow: 10px 0 30px rgba(0, 0, 0, 0.8);
+      z-index: 2600;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: left 0.25s ease;
+    }
+    .left-drawer.open { left: 0; }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .drawer-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .btn-close-drawer {
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-dim);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-close-drawer:hover { color: #fff; border-color: var(--accent-red); }
+
+    .drawer-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .drawer-item:hover {
+      background: var(--input-bg);
+      color: var(--text);
+    }
+    .drawer-item.active {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.4);
+      color: var(--accent-blue);
+    }
+    .drawer-icon { font-size: 1.15rem; }
 
     .card {
       background: var(--card-bg);
@@ -109,16 +316,32 @@
       box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
     }
 
-    /* GRUPOS DE EJERCICIOS POR ZONA */
+    /* GRUPOS DE EJERCICIOS POR ZONA Y SUBZONA */
     .muscle-group-title {
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       font-weight: 800;
       color: var(--accent-purple);
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      margin: 14px 0 6px 0;
+      margin: 18px 0 8px 0;
       padding-bottom: 4px;
-      border-bottom: 1px dashed rgba(168, 85, 247, 0.3);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .subzone-block {
+      margin-bottom: 10px;
+    }
+
+    .subzone-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 10px 0 6px 2px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -149,8 +372,32 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       cursor: pointer;
       transition: all 0.2s ease;
+    }
+
+    .exercise-selectable-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .exercise-selectable-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .exercise-last-date {
+      font-size: 0.74rem;
+      color: var(--text-dim);
+    }
+
+    .exercise-last-date.has-date {
+      color: var(--accent-blue);
+      font-weight: 600;
     }
 
     .exercise-selectable-card.selected {
@@ -168,6 +415,7 @@
       justify-content: center;
       font-size: 0.7rem;
       color: transparent;
+      flex-shrink: 0;
     }
 
     .exercise-selectable-card.selected .check-circle {
@@ -216,20 +464,18 @@
     .day-accordion-content.active { display: block; }
 
     .exercise-card { background: #0d1322; border: 1px solid #1e293b; border-radius: 8px; padding: 16px; margin-bottom: 16px; transition: opacity 0.2s ease; }
-    .exercise-card.skipped { opacity: 0.4; border-color: var(--accent-red); }
-    .exercise-card.skipped input, .exercise-card.skipped button { pointer-events: none; }
-    .exercise-card.skipped .btn-skip-ex { pointer-events: auto; }
 
-    .exercise-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
-    .exercise-number-title { display: flex; align-items: center; gap: 10px; }
-    .ex-num { border: 1px solid var(--accent-blue); color: var(--accent-blue); width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.9rem; border-radius: 4px; }
-    .ex-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
-    
+    .exercise-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .exercise-number-title { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+    .ex-num { border: 1px solid var(--accent-blue); color: var(--accent-blue); width: 24px; height: 24px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.8rem; border-radius: 4px; }
+    .ex-title { font-size: 0.92rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; line-height: 1.25; }
+
     /* BOTONES DE CONTROL DE EJERCICIO */
     .exercise-tools {
       display: flex;
       gap: 4px;
       align-items: center;
+      flex-shrink: 0;
     }
     .btn-ex-tool {
       background: #111827;
@@ -252,17 +498,22 @@
       color: var(--accent-purple);
       box-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
     }
-    .btn-skip-ex.skipped {
-      background: rgba(239, 68, 68, 0.2);
-      border-color: var(--accent-red);
-      color: var(--accent-red);
+    .btn-check-all-ex {
+      border-color: rgba(34, 197, 94, 0.45);
+      color: var(--accent-green);
+    }
+    .btn-check-all-ex.all-done {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: var(--accent-green);
+      color: var(--accent-green);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.25);
     }
 
     .series-counter { border: 1px solid #334155; padding: 2px 8px; font-size: 0.85rem; color: var(--accent-blue); font-weight: bold; border-radius: 4px; }
     .target-badge { display: inline-block; background: #1e293b; color: var(--accent-blue); padding: 4px 8px; font-size: 0.75rem; font-weight: bold; border-radius: 4px; margin-top: 4px; margin-bottom: 8px; }
     .muscle-badge { display: inline-block; background: rgba(168, 85, 247, 0.2); border: 1px solid var(--accent-purple); color: #d8b4fe; padding: 2px 6px; font-size: 0.7rem; font-weight: bold; border-radius: 4px; margin-left: 6px; }
     .prev-record { font-size: 0.8rem; color: var(--text-dim); margin-bottom: 8px; }
-    
+
     .easy-banner {
       background: rgba(168, 85, 247, 0.15);
       border: 1px solid var(--accent-purple);
@@ -299,6 +550,7 @@
     .calendar-header-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; background: #0d1322; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--card-border); }
     .calendar-title { font-size: 1.1rem; font-weight: 800; color: var(--accent-blue); text-transform: capitalize; }
     .btn-nav-cal { background: var(--input-bg); border: 1px solid var(--card-border); color: var(--text); font-size: 1.2rem; width: 36px; height: 36px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+    .btn-nav-cal:disabled { opacity: 0.25; cursor: not-allowed; }
 
     .legend-box { display: flex; justify-content: space-around; background: #0d1322; padding: 10px; border-radius: 8px; margin-bottom: 16px; border: 1px solid var(--card-border); font-size: 0.75rem; }
     .legend-item { display: flex; align-items: center; gap: 6px; }
@@ -328,6 +580,60 @@
     .year-day.today { border: 1px solid #fff; }
     .year-day.empty { background: transparent; cursor: default; }
 
+    /* AYUDA / VÍDEOS DE TÉCNICA */
+    .help-zone-group { margin-bottom: 18px; }
+    .help-zone-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--accent-purple);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(168, 85, 247, 0.35);
+    }
+    .help-subzone-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 10px 0 6px 2px;
+    }
+    .help-ex-card {
+      background: #0d1322;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .help-ex-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .btn-short-link {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid var(--accent-blue);
+      color: var(--accent-blue);
+      text-decoration: none;
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+    .btn-short-link:hover {
+      background: var(--accent-blue);
+      color: #000;
+    }
+
     /* MODALES */
     .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.75); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 20px; }
     .modal-overlay.active { display: flex; }
@@ -340,55 +646,6 @@
     .btn-modal-cancel { background: #334155; color: #fff; }
     .btn-modal-danger { background: var(--accent-red); color: #fff; }
 
-    /* NAVEGACIÓN INFERIOR DOCK */
-    .bottom-nav {
-      position: fixed;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 24px);
-      max-width: 480px;
-      height: 64px;
-      background: #0d1322;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 1000;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      overflow: hidden;
-    }
-
-    .nav-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      background: none;
-      border: none;
-      border-right: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--text-dim);
-      font-size: 0.65rem;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 8px 0;
-      flex: 1;
-      height: 100%;
-      transition: all 0.2s ease;
-      position: relative;
-    }
-
-    .nav-item:last-child { border-right: none; }
-    .nav-item:active { background: rgba(56, 189, 248, 0.15); }
-    .nav-item.active { color: var(--accent-blue); background: rgba(56, 189, 248, 0.08); }
-    .nav-item.active::after { content: ''; position: absolute; top: 0; left: 20%; right: 20%; height: 3px; background: var(--accent-blue); border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; box-shadow: 0 2px 8px var(--accent-blue); }
-    .nav-icon { font-size: 1.1rem; transition: transform 0.2s ease; }
-    .nav-item.active .nav-icon { transform: translateY(-1px) scale(1.15); }
-
     .tab-content { display: none; }
     .tab-content.active { display: block; }
     .info-version-badge { display: inline-block; background: rgba(56, 189, 248, 0.15); border: 1px solid var(--accent-blue); color: var(--accent-blue); padding: 4px 12px; font-size: 0.85rem; font-weight: bold; border-radius: 20px; margin-bottom: 16px; }
@@ -398,9 +655,64 @@
 </head>
 <body>
 
+  <!-- PANTALLA INICIAL -->
+  <section class="start-screen" id="start-screen" aria-label="Pantalla inicial">
+    <img
+      class="start-bg-photo"
+      src="https://images.unsplash.com/photo-1778828494365-c798ff9cce2c?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+      alt="Interior de gimnasio moderno con equipamiento y luces en el techo"
+    >
+    <div class="start-gradient-overlay"></div>
+
+    <div class="start-bottom-panel">
+      <div class="start-quote-box">
+        <p class="start-quote-text" id="start-quote-text"></p>
+        <p class="start-quote-author" id="start-quote-author"></p>
+      </div>
+      <button class="btn-start-routine" onclick="empezarConRutina()">Empieza con tu rutina</button>
+    </div>
+  </section>
+
   <header>
+    <button class="btn-menu-hamburguesa" id="btn-open-drawer" onclick="abrirMenuLateral()" aria-label="Abrir menú">☰</button>
     <h1>FITTRACKER PRO</h1>
   </header>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" onclick="cerrarMenuLateral()"></div>
+  <aside class="left-drawer" id="left-drawer" aria-label="Menú de navegación">
+    <div class="drawer-header">
+      <span class="drawer-title">Menú</span>
+      <button class="btn-close-drawer" onclick="cerrarMenuLateral()" aria-label="Cerrar menú">✕</button>
+    </div>
+    <button class="drawer-item active" id="nav-rutina" onclick="seleccionarTabDesdeMenu('rutina')">
+      <span class="drawer-icon">🏋️</span>
+      <span>Crea tu rutina</span>
+    </button>
+    <button class="drawer-item" id="nav-planning" onclick="seleccionarTabDesdeMenu('planning')">
+      <span class="drawer-icon">✏️</span>
+      <span>Planning</span>
+    </button>
+    <button class="drawer-item" id="nav-progreso" onclick="seleccionarTabDesdeMenu('progreso')">
+      <span class="drawer-icon">📈</span>
+      <span>Tu progreso</span>
+    </button>
+    <button class="drawer-item" id="nav-actividad" onclick="seleccionarTabDesdeMenu('actividad')">
+      <span class="drawer-icon">🗓️</span>
+      <span>Calendario</span>
+    </button>
+    <button class="drawer-item" id="nav-creatina" onclick="seleccionarTabDesdeMenu('creatina')">
+      <span class="drawer-icon">💊</span>
+      <span>Creatina</span>
+    </button>
+    <button class="drawer-item" id="nav-ayuda" onclick="seleccionarTabDesdeMenu('ayuda')">
+      <span class="drawer-icon">❓</span>
+      <span>Ayuda</span>
+    </button>
+    <button class="drawer-item" id="nav-informacion" onclick="seleccionarTabDesdeMenu('informacion')">
+      <span class="drawer-icon">⚙️</span>
+      <span>Ajustes</span>
+    </button>
+  </aside>
 
   <!-- PESTAÑA 1: RUTINA CON DISEÑO WIZARD INTERACTIVO -->
   <div id="tab-rutina" class="tab-content active">
@@ -421,12 +733,7 @@
           <div class="chip-btn" onclick="seleccionarChipDia(this, 'Viernes')">Viernes</div>
           <div class="chip-btn" onclick="seleccionarChipDia(this, 'Sábado')">Sábado</div>
           <div class="chip-btn" onclick="seleccionarChipDia(this, 'Domingo')">Domingo</div>
-          <div class="chip-btn" id="chip-custom-btn" onclick="seleccionarChipDia(this, 'CUSTOM_DIA')">✏️ Personalizado</div>
         </div>
-      </div>
-
-      <div class="form-group" id="group-dia-custom" style="display: none;">
-        <input type="text" id="dia-custom" placeholder="Ej. Torso, Empuje, Día A...">
       </div>
 
       <!-- PASO 2: SELECCIÓN DE ZONAS MUSCULARES -->
@@ -447,7 +754,7 @@
         </div>
       </div>
 
-      <!-- PASO 3: SELECCIÓN DE EJERCICIOS POR ZONAS -->
+      <!-- PASO 3: SELECCIÓN DE EJERCICIOS POR ZONAS Y SUBZONAS -->
       <div class="form-group" id="section-ejercicios-wizard" style="display: none;">
         <div class="step-header">
           <span class="step-number">3</span>
@@ -549,11 +856,22 @@
     </section>
   </div>
 
-  <!-- PESTAÑA 6: INFORMACIÓN / COPIA DE SEGURIDAD -->
+  <!-- PESTAÑA 6: AYUDA (VÍDEOS DE TÉCNICA) -->
+  <div id="tab-ayuda" class="tab-content">
+    <section class="card">
+      <h2>Vídeos de técnica</h2>
+      <p style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 14px; line-height: 1.4;">
+        Guía rápida de ejecución para cada ejercicio de tu planning.
+      </p>
+      <div id="ayuda-container"></div>
+    </section>
+  </div>
+
+  <!-- PESTAÑA 7: INFORMACIÓN / COPIA DE SEGURIDAD -->
   <div id="tab-informacion" class="tab-content">
     <section class="card" style="text-align: center;">
       <h2>Información de la App</h2>
-      <div class="info-version-badge">Versión 3.02</div>
+      <div class="info-version-badge">Versión 4.00</div>
 
       <div style="margin-top: 10px;">
         <label style="margin-bottom: 10px; font-weight: bold; color: var(--text);">Copia de Seguridad</label>
@@ -612,44 +930,211 @@
     </div>
   </div>
 
-  <!-- NAVEGACIÓN INFERIOR DOCK -->
-  <nav class="bottom-nav">
-    <button class="nav-item active" id="nav-rutina" onclick="cambiarTab('rutina')">
-      <span class="nav-icon">🏋️</span>
-      <span>Rutina</span>
-    </button>
-    <button class="nav-item" id="nav-planning" onclick="cambiarTab('planning')">
-      <span class="nav-icon">📅</span>
-      <span>Planning</span>
-    </button>
-    <button class="nav-item" id="nav-progreso" onclick="cambiarTab('progreso')">
-      <span class="nav-icon">📈</span>
-      <span>Progreso</span>
-    </button>
-    <button class="nav-item" id="nav-actividad" onclick="cambiarTab('actividad')">
-      <span class="nav-icon">🗓️</span>
-      <span>Agenda</span>
-    </button>
-    <button class="nav-item" id="nav-creatina" onclick="cambiarTab('creatina')">
-      <span class="nav-icon">💊</span>
-      <span>Creatina</span>
-    </button>
-    <button class="nav-item" id="nav-informacion" onclick="cambiarTab('informacion')">
-      <span class="nav-icon">⚙️</span>
-      <span>Ajustes</span>
-    </button>
-  </nav>
-
   <script>
+    const FRASES_MOTIVACIONALES = [
+      { text: "La fuerza no viene de la capacidad física, sino de una voluntad indomable.", author: "Mahatma Gandhi" },
+      { text: "El dolor que sientes hoy será la fuerza que sientas mañana.", author: "Anónimo" },
+      { text: "No se trata de tener tiempo, se trata de hacer tiempo.", author: "Anónimo" },
+      { text: "La excelencia no es un acto, sino un hábito.", author: "Aristóteles" },
+      { text: "Si quieres algo que nunca tuviste, tienes que hacer algo que nunca hiciste.", author: "Thomas Jefferson" },
+      { text: "La disciplina es el puente entre las metas y los logros.", author: "Jim Rohn" },
+      { text: "El éxito no es definitivo, el fracaso no es fatal: lo que cuenta es el coraje para continuar.", author: "Winston Churchill" },
+      { text: "Cuida tu cuerpo. Es el único lugar que tienes para vivir.", author: "Jim Rohn" },
+      { text: "No cuentes los días, haz que los días cuenten.", author: "Muhammad Ali" },
+      { text: "La constancia vence lo que la dicha no alcanza.", author: "Proverbio" },
+      { text: "El cuerpo logra lo que la mente cree.", author: "Napoleon Hill" },
+      { text: "Cada repetición cuenta cuando nadie está mirando.", author: "Anónimo" },
+      { text: "La motivación te pone en marcha; el hábito te mantiene en movimiento.", author: "Jim Ryun" },
+      { text: "No importa lo despacio que vayas, siempre y cuando no te detengas.", author: "Confucio" },
+      { text: "La resistencia física y mental se construye una sesión a la vez.", author: "Anónimo" },
+      { text: "La única forma de hacer un gran trabajo es amar lo que haces.", author: "Steve Jobs" },
+      { text: "Sé más fuerte que tus excusas.", author: "Anónimo" },
+      { text: "El progreso es progreso, sin importar qué tan pequeño sea.", author: "Anónimo" },
+      { text: "El hierro nunca miente: te devuelve exactamente lo que le entregas.", author: "Henry Rollins" },
+      { text: "Tu única competencia es la persona que eras ayer.", author: "Anónimo" },
+      { text: "La autodisciplina es la capacidad de hacer lo que debes hacer, cuando debes hacerlo, te guste o no.", author: "Elbert Hubbard" },
+      { text: "Los límites, como los miedos, son a menudo solo una ilusión.", author: "Michael Jordan" },
+      { text: "Entrena como si nunca hubieras ganado; compite como si nunca hubieras perdido.", author: "Anónimo" },
+      { text: "Lo que hoy parece difícil, mañana será tu calentamiento.", author: "Anónimo" },
+      { text: "No busques atajos; el trabajo bien hecho deja huella.", author: "Anónimo" },
+      { text: "La paciencia, la persistencia y el sudor hacen una combinación imbatible para el éxito.", author: "Napoleon Hill" },
+      { text: "Un buen entrenamiento mejora el cuerpo; un buen hábito transforma la vida.", author: "Anónimo" },
+      { text: "Haz hoy lo que otros no quieren, para tener mañana lo que otros no pueden.", author: "Jerry Rice" },
+      { text: "La confianza llega cuando cumples las promesas que te haces a ti mismo.", author: "Anónimo" },
+      { text: "Donde hay voluntad, hay un camino.", author: "Proverbio" },
+      { text: "No te rindas; el principio siempre es lo más difícil.", author: "Anónimo" },
+      { text: "El esfuerzo de hoy construye la libertad de mañana.", author: "Anónimo" },
+      { text: "Cada gota de sudor es una inversión en tu versión más fuerte.", author: "Anónimo" },
+      { text: "La grandeza no se encuentra en la comodidad, sino en el esfuerzo sostenido.", author: "Anónimo" },
+      { text: "Cuando sientas ganas de parar, recuerda por qué empezaste.", author: "Anónimo" },
+      { text: "La disciplina pesa gramos; el arrepentimiento pesa toneladas.", author: "Jim Rohn" },
+      { text: "El éxito es la suma de pequeños esfuerzos repetidos día tras día.", author: "Robert Collier" },
+      { text: "No tienes que ser extremo, solo constante.", author: "Anónimo" },
+      { text: "Levantar peso entrena el cuerpo; superar el cansancio entrena el carácter.", author: "Anónimo" },
+      { text: "Tu cuerpo aguanta mucho más de lo que tu cabeza dice.", author: "Anónimo" },
+      { text: "La energía y la persistencia conquistan todas las cosas.", author: "Benjamin Franklin" },
+      { text: "Hoy es un buen día para superar tu propia marca.", author: "Anónimo" },
+      { text: "La salud y la fuerza no se compran: se ganan con trabajo diario.", author: "Anónimo" },
+      { text: "No esperes a tener ganas; empieza y las ganas aparecerán.", author: "Anónimo" },
+      { text: "La victoria ama la preparación.", author: "Anónimo" },
+      { text: "Cada serie terminada es un voto a favor de tu nuevo yo.", author: "James Clear" },
+      { text: "El descanso también forma parte del progreso: respétalo.", author: "Anónimo" },
+      { text: "Forja tu disciplina en los días sin aplausos.", author: "Anónimo" },
+      { text: "No se trata de perfección, se trata de no rendirse.", author: "Anónimo" },
+      { text: "El carácter se moldea en los momentos exigentes.", author: "Anónimo" },
+      { text: "Empieza donde estás, usa lo que tienes, haz lo que puedas.", author: "Arthur Ashe" },
+      { text: "La constancia diaria convierte lo imposible en rutina.", author: "Anónimo" },
+      { text: "Sé paciente con el proceso y exigente con tu compromiso.", author: "Anónimo" },
+      { text: "Una hora de entrenamiento puede cambiar todo el rumbo de tu día.", author: "Anónimo" },
+      { text: "El progreso real ocurre cuando sigues adelante pese al cansancio.", author: "Anónimo" },
+      { text: "No te compares con nadie; construye tu propio estándar.", author: "Anónimo" },
+      { text: "La fuerza real se nota cuando todo cuesta un poco más.", author: "Anónimo" },
+      { text: "Cada día es una nueva oportunidad para ser un poco mejor.", author: "Anónimo" }
+    ];
+
     const BASE_EJERCICIOS = {
-      Pecho: ["Jalón al pecho", "Press de Banca con Barra", "Press Inclinado con Barra", "Press Declinado con Barra", "Press de Banca con Mancuernas", "Press Inclinado con Mancuernas", "Press en Máquina Pecho", "Aperturas con Mancuernas", "Cruces de Polea Alta", "Cruces de Polea Baja", "Fondos en Paralelas (Pecho)", "Pec-Deck (Aperturas en Máquina)", "Flexiones (Push-ups)"],
-      Espalda: ["Remo en polea baja", "Dorsales en máquina", "Jalón al Pecho", "Jalón Agarre Estrecho / Neutro", "Dominadas (Agarre Prono)", "Dominadas Supinas (Chin-ups)", "Remo con Barra", "Remo T con Apoyo", "Remo en Polea Baja / Gironda", "Remo Unilateral con Mancuerna", "Remo en Máquina", "Pullover en Polea Alta", "Rack Pulls", "Encogimientos de Trapecio con Barra/Mancuernas"],
-      Hombros: ["Press Militar con Barra", "Press de Hombros con Mancuernas", "Press Arnold", "Press en Máquina de Hombros", "Elevaciones Laterales con Mancuernas", "Elevaciones Laterales en Polea", "Pájaros con Mancuerna (Deltoides Posterior)", "Pájaros en Máquina Pec-Deck Inversa", "Facepull en Polea", "Elevaciones Frontales con Mancuerna/Disco", "Remo al Mentón"],
-      Biceps: ["Curl de Bíceps con Barra recta/Z", "Curl Alterno con Mancuernas", "Curl Martillo con Mancuernas", "Curl en Banco Scott / Predicador", "Curl Concentrado", "Curl de Bíceps en Polea Baja", "Curl Bayesian en Polea", "Curl Inclinado con Mancuernas", "Curl Araña"],
-      Triceps: ["Extensión de tríceps en máquina", "Press Francés con Barra Z", "Extensión de Tríceps en Polea Alta (Cuerda)", "Extensión de Tríceps en Polea (Barra)", "Extensión Tras Nuca con Mancuerna", "Extensión Tras Nuca en Polea", "Press de Banca Agarre Cerrado", "Fondos de Tríceps en Banco/Paralelas", "Patada de Tríceps con Polea/Mancuerna"],
-      Pierna: ["Abductores abiertos", "Abductores cerrados", "Curl en máquina sentado", "Sentadilla Trasera con Barra", "Sentadilla Frontal", "Sentadilla Hack / Jaca", "Sentadilla Pendular", "Prensa de Piernas Inclinada", "Extensión de Cuádriceps en Máquina", "Sentadilla Búlgara", "Zancadas con Mancuernas/Barra", "Sentadilla Goblet", "Peso Muerto Rumano con Barra"],
-      Gemelos: ["Elevación de Talones De Pie en Máquina", "Elevación de Talones Sentado", "Elevación de Talones en Prensa", "Elevación de Talones en Multipower"],
-      Abdominales: ["Aplastamiento abdominal en máquina", "Crunch Abdominal en Suelo", "Crunch en Polea Alta", "Elevación de Piernas Colgado", "Rueda Abdominal", "Plancha Isométrica", "Giros Rusos (Russian Twists)", "Press Pallof en Polea", "Frenos de Sierra (Deadbug)"]
+      Pecho: {
+        "Pectoral superior": [
+          "Press inclinado con barra",
+          "Press inclinado con mancuernas",
+          "Press inclinado en máquina / multipower",
+          "Cruces en polea baja",
+          "Aperturas inclinadas con mancuernas"
+        ],
+        "Pectoral medio": [
+          "Press de banca plano con barra",
+          "Press de banca plano con mancuernas",
+          "Press en máquina de pecho",
+          "Pec-Deck (aperturas en máquina)",
+          "Cruces en polea a media altura",
+          "Flexiones (Push-ups)"
+        ],
+        "Pectoral inferior": [
+          "Press declinado con barra",
+          "Press declinado con mancuernas",
+          "Fondos en paralelas (pecho)",
+          "Cruces de polea alta hacia abajo"
+        ]
+      },
+      Espalda: {
+        "Espalda alta": [
+          "Encogimientos con barra",
+          "Encogimientos con mancuernas / trap bar",
+          "Remo alto / encogimientos en polea o máquina",
+          "Facepull en polea alta"
+        ],
+        "Espalda media": [
+          "Remo con barra",
+          "Remo en máquina",
+          "Remo en polea baja (gironda)",
+          "Remo unilateral con mancuerna",
+          "Remo T con apoyo"
+        ],
+        "Dorsales": [
+          "Dominadas (agarre prono / supino)",
+          "Jalón al pecho",
+          "Jalón agarre neutro / unilateral en máquina",
+          "Pullover en polea alta",
+          "Pullover con mancuerna"
+        ]
+      },
+      Hombros: {
+        "Deltoides anterior (frontal)": [
+          "Press militar con barra",
+          "Press de hombros con mancuernas",
+          "Press de hombros en máquina / multipower",
+          "Elevaciones frontales con mancuerna, disco o polea"
+        ],
+        "Deltoides lateral": [
+          "Elevaciones laterales con mancuernas",
+          "Elevaciones laterales en polea",
+          "Elevaciones laterales en máquina"
+        ],
+        "Deltoides posterior": [
+          "Pájaros con mancuerna",
+          "Pájaros en máquina (pec-deck inversa)",
+          "Facepull en polea alta"
+        ]
+      },
+      Biceps: {
+        "Cabeza larga": [
+          "Curl en banco inclinado con mancuernas",
+          "Curl de bíceps con barra recta",
+          "Curl en polea baja por detrás del cuerpo"
+        ],
+        "Cabeza corta": [
+          "Curl en banco Scott / predicador",
+          "Curl concentrado",
+          "Curl con barra Z"
+        ],
+        "Braquial y antebrazo": [
+          "Curl martillo con mancuernas",
+          "Curl martillo con cuerda en polea",
+          "Curl inverso / curl de antebrazo"
+        ]
+      },
+      Triceps: {
+        "Cabeza larga": [
+          "Extensión tras nuca con mancuerna",
+          "Extensión tras nuca en polea",
+          "Press francés (skullcrushers) con barra Z",
+          "Press francés con mancuernas"
+        ],
+        "Cabeza lateral y medial": [
+          "Extensión en polea alta con cuerda",
+          "Extensión en polea alta con barra recta",
+          "Fondos en paralelas (tríceps)",
+          "Press de banca agarre cerrado",
+          "Extensión de tríceps en máquina",
+          "Patada de tríceps con polea / mancuerna"
+        ]
+      },
+      Pierna: {
+        "Cuádriceps": [
+          "Sentadilla trasera con barra",
+          "Sentadilla frontal",
+          "Sentadilla hack / jaca",
+          "Prensa de piernas (pies bajos)",
+          "Extensión de cuádriceps en máquina",
+          "Sentadilla búlgara"
+        ],
+        "Isquiotibiales": [
+          "Peso muerto rumano con barra / mancuernas",
+          "Curl femoral tumbado",
+          "Curl femoral sentado en máquina",
+          "Buenos días / curl nórdico"
+        ],
+        "Glúteo": [
+          "Hip thrust / puente de glúteo",
+          "Patada de glúteo en polea o máquina",
+          "Prensa con pies altos",
+          "Zancadas largas con mancuernas / barra"
+        ],
+        "Aductores y abductores": [
+          "Máquina de aductores (cerrar)",
+          "Máquina de abductores (abrir)"
+        ]
+      },
+      Gemelos: {
+        "Gastrocnemio": [
+          "Elevación de talones de pie en máquina",
+          "Elevación de talones en multipower",
+          "Elevación de talones en prensa"
+        ],
+        "Sóleo": [
+          "Elevación de talones sentado en máquina"
+        ]
+      },
+      Abdominales: [
+        "Crunch abdominal en suelo",
+        "Crunch en polea alta",
+        "Elevación de piernas colgado o en paralelas",
+        "Rueda abdominal",
+        "Plancha isométrica",
+        "Giros rusos (Russian twists)",
+        "Encogimientos laterales",
+        "Press Pallof en polea"
+      ]
     };
 
     let rutinas = JSON.parse(localStorage.getItem('rutinas_gym')) || [];
@@ -663,21 +1148,70 @@
     let zonasSeleccionadasForm = [];
     let ejerciciosSeleccionadosForm = [];
 
-    const fechaActual = new Date();
-    let calAño = fechaActual.getFullYear();
-    let calMes = fechaActual.getMonth();
+    const MIN_CAL_AÑO = 2026;
+    const MIN_CAL_MES = 10; // Noviembre (índice 10)
+    let calAño = MIN_CAL_AÑO;
+    let calMes = MIN_CAL_MES;
     let fechaISOSeleccionadaModal = null;
 
     const DIAS_SEMANA_DEFAULT = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
     const NOMBRES_MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
 
     window.onload = function() {
+      mostrarFraseInicialDiaria();
       renderizarPlanning();
       renderizarProgreso();
       poblarSelectorAnosCreatina();
       generarCalendarioAnual();
       renderizarCalendarioActividad();
+      renderizarAyuda();
     };
+
+    function obtenerIndiceFraseDelDia() {
+      const hoy = new Date();
+      const inicioAno = new Date(hoy.getFullYear(), 0, 0);
+      const diff = hoy - inicioAno;
+      const unDia = 1000 * 60 * 60 * 24;
+      const diaDelAno = Math.floor(diff / unDia);
+      const semilla = hoy.getFullYear() * 367 + diaDelAno;
+      return semilla % FRASES_MOTIVACIONALES.length;
+    }
+
+    function mostrarFraseInicialDiaria() {
+      const idx = obtenerIndiceFraseDelDia();
+      const fraseObj = FRASES_MOTIVACIONALES[idx];
+      const textEl = document.getElementById('start-quote-text');
+      const authorEl = document.getElementById('start-quote-author');
+      if (textEl && fraseObj) {
+        textEl.innerText = `“${fraseObj.text}”`;
+      }
+      if (authorEl && fraseObj) {
+        authorEl.innerText = `— ${fraseObj.author}`;
+      }
+    }
+
+    function empezarConRutina() {
+      const screen = document.getElementById('start-screen');
+      if (screen) {
+        screen.classList.add('hidden');
+      }
+      cambiarTab('planning');
+    }
+
+    function abrirMenuLateral() {
+      document.getElementById('left-drawer').classList.add('open');
+      document.getElementById('drawer-backdrop').classList.add('active');
+    }
+
+    function cerrarMenuLateral() {
+      document.getElementById('left-drawer').classList.remove('open');
+      document.getElementById('drawer-backdrop').classList.remove('active');
+    }
+
+    function seleccionarTabDesdeMenu(tab) {
+      cambiarTab(tab);
+      cerrarMenuLateral();
+    }
 
     function exportarDatos() {
       const data = {
@@ -744,12 +1278,108 @@
       }
     }
 
+    /* AYUDA: TODOS LOS EJERCICIOS DE BASE_EJERCICIOS CON ENLACE A SHORTS DE @priscilla_bc */
+    function obtenerUrlShortEjercicio(nombreEjercicio) {
+      const query = encodeURIComponent(`@priscilla_bc ${nombreEjercicio} #shorts`);
+      return `https://www.youtube.com/results?search_query=${query}`;
+    }
+
+    function crearTarjetaAyudaEjercicio(nombreEjercicio) {
+      const card = document.createElement('div');
+      card.className = 'help-ex-card';
+      const urlShort = obtenerUrlShortEjercicio(nombreEjercicio);
+      card.innerHTML = `
+        <span class="help-ex-name">${nombreEjercicio}</span>
+        <a class="btn-short-link" href="${urlShort}" target="_blank" rel="noopener noreferrer" title="Ver en @priscilla_bc">
+          ▶ Ver Short
+        </a>
+      `;
+      return card;
+    }
+
+    function renderizarAyuda() {
+      const container = document.getElementById('ayuda-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      Object.entries(BASE_EJERCICIOS).forEach(([zona, contenido]) => {
+        const zoneGroup = document.createElement('div');
+        zoneGroup.className = 'help-zone-group';
+
+        const zoneTitle = document.createElement('div');
+        zoneTitle.className = 'help-zone-title';
+        zoneTitle.innerText = `💪 ${zona}`;
+        zoneGroup.appendChild(zoneTitle);
+
+        if (Array.isArray(contenido)) {
+          contenido.forEach(ex => zoneGroup.appendChild(crearTarjetaAyudaEjercicio(ex)));
+        } else {
+          Object.entries(contenido).forEach(([subzona, listaEjercicios]) => {
+            if (!listaEjercicios || listaEjercicios.length === 0) return;
+
+            const subTitle = document.createElement('div');
+            subTitle.className = 'help-subzone-title';
+            subTitle.innerText = `▸ ${subzona}`;
+            zoneGroup.appendChild(subTitle);
+
+            listaEjercicios.forEach(ex => zoneGroup.appendChild(crearTarjetaAyudaEjercicio(ex)));
+          });
+        }
+
+        container.appendChild(zoneGroup);
+      });
+    }
+
+    /* REFERENCIA DE ÚLTIMA FECHA DESDE TU PROGRESO */
+    function parsearFechaDDMMYYYY(fechaStr) {
+      if (!fechaStr || typeof fechaStr !== 'string') return 0;
+      const partes = fechaStr.split('/');
+      if (partes.length !== 3) return 0;
+      const [dd, mm, yyyy] = partes.map(n => parseInt(n, 10));
+      if (!dd || !mm || !yyyy) return 0;
+      return new Date(yyyy, mm - 1, dd).getTime();
+    }
+
+    function obtenerReferenciaUltimaVez(nombreEjercicio) {
+      let mejorFecha = null;
+      let mejorTimestamp = 0;
+      let pesoRef = null;
+
+      const recordProgreso = historialProgreso[nombreEjercicio];
+      if (recordProgreso && recordProgreso.fecha) {
+        const ts = parsearFechaDDMMYYYY(recordProgreso.fecha);
+        if (ts >= mejorTimestamp) {
+          mejorTimestamp = ts;
+          mejorFecha = recordProgreso.fecha;
+          pesoRef = recordProgreso.peso;
+        }
+      }
+
+      const targetKeySuffix = `_${nombreEjercicio.replace(/\s+/g, '_')}`;
+      Object.entries(seriesData).forEach(([key, data]) => {
+        if (key.endsWith(targetKeySuffix) && data && data.previo && data.previo.fecha) {
+          const ts = parsearFechaDDMMYYYY(data.previo.fecha);
+          if (ts > mejorTimestamp) {
+            mejorTimestamp = ts;
+            mejorFecha = data.previo.fecha;
+            pesoRef = data.previo.weight;
+          }
+        }
+      });
+
+      if (!mejorFecha) {
+        return { texto: 'Sin registro en Tu progreso', tieneFecha: false };
+      }
+
+      const detallePeso = pesoRef ? ` · ${pesoRef} kg` : '';
+      return { texto: `Última vez: ${mejorFecha}${detallePeso}`, tieneFecha: true };
+    }
+
     /* SELECCIÓN WIZARD DE DÍAS Y ZONAS */
     function seleccionarChipDia(el, val) {
       document.querySelectorAll('#days-chips-container .chip-btn').forEach(c => c.classList.remove('selected'));
       el.classList.add('selected');
       diaSeleccionadoForm = val;
-      document.getElementById('group-dia-custom').style.display = (val === 'CUSTOM_DIA') ? 'block' : 'none';
     }
 
     function toggleChipMusculo(el, zona) {
@@ -762,7 +1392,24 @@
       renderizarEjerciciosDesplegadosWizard();
     }
 
-    /* RENDERIZADO AGRUPADO POR ZONA MUSCULAR */
+    /* RENDERIZADO AGRUPADO POR ZONA MUSCULAR Y SUBZONA */
+    function crearCardEjercicio(ex) {
+      const card = document.createElement('div');
+      const isSelected = ejerciciosSeleccionadosForm.includes(ex);
+      const refUltima = obtenerReferenciaUltimaVez(ex);
+      card.className = `exercise-selectable-card ${isSelected ? 'selected' : ''}`;
+      card.setAttribute('data-name', ex.toLowerCase());
+      card.onclick = () => toggleSeleccionEjercicioCard(card, ex);
+      card.innerHTML = `
+        <div class="exercise-selectable-info">
+          <span class="exercise-selectable-name">${ex}</span>
+          <span class="exercise-last-date ${refUltima.tieneFecha ? 'has-date' : ''}">${refUltima.texto}</span>
+        </div>
+        <div class="check-circle">✓</div>
+      `;
+      return card;
+    }
+
     function renderizarEjerciciosDesplegadosWizard() {
       const section = document.getElementById('section-ejercicios-wizard');
       const container = document.getElementById('ejercicios-grouped-container');
@@ -777,27 +1424,43 @@
       section.style.display = 'block';
 
       zonasSeleccionadasForm.forEach(zona => {
-        const ejerciciosZona = BASE_EJERCICIOS[zona] || [];
-        if (ejerciciosZona.length === 0) return;
+        const dataZona = BASE_EJERCICIOS[zona];
+        if (!dataZona) return;
+
+        const zoneWrapper = document.createElement('div');
+        zoneWrapper.className = 'muscle-zone-wrapper';
 
         const groupTitle = document.createElement('div');
         groupTitle.className = 'muscle-group-title';
         groupTitle.innerText = `💪 ${zona}`;
-        container.appendChild(groupTitle);
+        zoneWrapper.appendChild(groupTitle);
 
-        ejerciciosZona.forEach(ex => {
-          const card = document.createElement('div');
-          const isSelected = ejerciciosSeleccionadosForm.includes(ex);
-          card.className = `exercise-selectable-card ${isSelected ? 'selected' : ''}`;
-          card.setAttribute('data-name', ex.toLowerCase());
-          card.onclick = () => toggleSeleccionEjercicioCard(card, ex);
-          card.innerHTML = `
-            <span style="font-weight: 600; font-size: 0.9rem;">${ex}</span>
-            <div class="check-circle">✓</div>
-          `;
-          container.appendChild(card);
-        });
+        if (Array.isArray(dataZona)) {
+          const directBlock = document.createElement('div');
+          directBlock.className = 'subzone-block';
+          dataZona.forEach(ex => directBlock.appendChild(crearCardEjercicio(ex)));
+          zoneWrapper.appendChild(directBlock);
+        } else {
+          Object.entries(dataZona).forEach(([subzona, listaEjercicios]) => {
+            if (!listaEjercicios || listaEjercicios.length === 0) return;
+
+            const subBlock = document.createElement('div');
+            subBlock.className = 'subzone-block';
+
+            const subTitle = document.createElement('div');
+            subTitle.className = 'subzone-title';
+            subTitle.innerText = `▸ ${subzona}`;
+            subBlock.appendChild(subTitle);
+
+            listaEjercicios.forEach(ex => subBlock.appendChild(crearCardEjercicio(ex)));
+            zoneWrapper.appendChild(subBlock);
+          });
+        }
+
+        container.appendChild(zoneWrapper);
       });
+
+      filtrarEjerciciosPorBusqueda();
     }
 
     function toggleSeleccionEjercicioCard(el, exName) {
@@ -815,41 +1478,61 @@
     }
 
     function filtrarEjerciciosPorBusqueda() {
-      const query = document.getElementById('search-exercise-input').value.toLowerCase();
-      const cards = document.querySelectorAll('.exercise-selectable-card');
-      cards.forEach(card => {
-        const name = card.getAttribute('data-name');
-        card.style.display = name.includes(query) ? 'flex' : 'none';
+      const input = document.getElementById('search-exercise-input');
+      const query = input ? input.value.toLowerCase().trim() : '';
+
+      document.querySelectorAll('.muscle-zone-wrapper').forEach(zoneWrapper => {
+        let zoneHasMatch = false;
+
+        zoneWrapper.querySelectorAll('.subzone-block').forEach(subBlock => {
+          let subHasMatch = false;
+
+          subBlock.querySelectorAll('.exercise-selectable-card').forEach(card => {
+            const name = card.getAttribute('data-name') || '';
+            const matches = name.includes(query);
+            card.style.display = matches ? 'flex' : 'none';
+            if (matches) subHasMatch = true;
+          });
+
+          subBlock.style.display = subHasMatch ? 'block' : 'none';
+          if (subHasMatch) zoneHasMatch = true;
+        });
+
+        zoneWrapper.style.display = zoneHasMatch ? 'block' : 'none';
       });
     }
 
     function cambiarTab(tab) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.drawer-item').forEach(el => el.classList.remove('active'));
 
       document.getElementById(`tab-${tab}`).classList.add('active');
       document.getElementById(`nav-${tab}`).classList.add('active');
 
+      if (tab === 'rutina') renderizarEjerciciosDesplegadosWizard();
       if (tab === 'planning') renderizarPlanning();
       if (tab === 'progreso') renderizarProgreso();
       if (tab === 'actividad') renderizarCalendarioActividad();
       if (tab === 'creatina') generarCalendarioAnual();
+      if (tab === 'ayuda') renderizarAyuda();
     }
 
     function obtenerZonaDeEjercicio(nombreEjercicio) {
-      for (const [zona, lista] of Object.entries(BASE_EJERCICIOS)) {
-        if (lista.map(e => e.toLowerCase()).includes(nombreEjercicio.toLowerCase())) {
-          return [zona];
+      const target = nombreEjercicio.toLowerCase();
+      for (const [zona, contenido] of Object.entries(BASE_EJERCICIOS)) {
+        if (Array.isArray(contenido)) {
+          if (contenido.some(e => e.toLowerCase() === target)) return [zona];
+        } else {
+          for (const lista of Object.values(contenido)) {
+            if (lista.some(e => e.toLowerCase() === target)) return [zona];
+          }
         }
       }
       return zonasSeleccionadasForm;
     }
 
     function guardarEjercicio() {
-      let dia = diaSeleccionadoForm;
-      if (dia === 'CUSTOM_DIA') {
-        dia = document.getElementById('dia-custom').value.trim();
-      }
+      const dia = diaSeleccionadoForm;
 
       let ejerciciosFinales = [...ejerciciosSeleccionadosForm];
       const exCustomValue = document.getElementById('ejercicio-custom').value.trim();
@@ -860,7 +1543,7 @@
       const series = document.getElementById('series').value;
       const reps = document.getElementById('reps').value;
 
-      if (!dia) return alert('Por favor introduce un día o nombre de sesión.');
+      if (!dia) return alert('Por favor selecciona un día.');
       if (zonasSeleccionadasForm.length === 0) return alert('Por favor selecciona al menos una zona muscular.');
       if (ejerciciosFinales.length === 0) return alert('Por favor selecciona al menos un ejercicio.');
       if (!series || !reps) return alert('Rellena las series y reps objetivo.');
@@ -884,10 +1567,9 @@
       const defaultDay = document.querySelector('#days-chips-container .chip-btn');
       if (defaultDay) defaultDay.classList.add('selected');
 
-      document.getElementById('group-dia-custom').style.display = 'none';
-      document.getElementById('dia-custom').value = '';
-
       document.querySelectorAll('#muscles-chips-container .chip-btn').forEach(c => c.classList.remove('muscle-selected'));
+      const searchInput = document.getElementById('search-exercise-input');
+      if (searchInput) searchInput.value = '';
 
       renderizarEjerciciosDesplegadosWizard();
 
@@ -931,9 +1613,28 @@
       }
     }
 
-    function toggleSaltarEjercicio(key) {
-      if (!seriesData[key]) return;
-      seriesData[key].skipped = !seriesData[key].skipped;
+    function toggleTodasLasSeriesEjercicio(key, totalSeries) {
+      if (!seriesData[key]) {
+        seriesData[key] = { previo: null, easySuggested: false, exerciseEasy: false, sets: [] };
+      }
+      for (let i = 0; i < totalSeries; i++) {
+        const wInput = document.getElementById(`w_${key}_${i}`);
+        const rInput = document.getElementById(`r_${key}_${i}`);
+        const currentDone = seriesData[key].sets[i]?.done || false;
+        seriesData[key].sets[i] = {
+          weight: wInput ? wInput.value : (seriesData[key].sets[i]?.weight || ''),
+          reps: rInput ? rInput.value : (seriesData[key].sets[i]?.reps || ''),
+          done: currentDone
+        };
+      }
+      const setsSlice = seriesData[key].sets.slice(0, totalSeries);
+      const todasMarcadas = setsSlice.length === totalSeries && setsSlice.every(s => s.done);
+      const nuevoEstado = !todasMarcadas;
+
+      for (let i = 0; i < totalSeries; i++) {
+        seriesData[key].sets[i].done = nuevoEstado;
+      }
+
       localStorage.setItem('series_gym_data', JSON.stringify(seriesData));
       renderizarPlanning();
     }
@@ -943,7 +1644,7 @@
       container.innerHTML = '';
 
       if (rutinas.length === 0) {
-        container.innerHTML = '<div class="card"><p style="color: var(--text-dim);">No hay ejercicios en el planning. Ve a la pestaña "Rutina" para añadir sesiones.</p></div>';
+        container.innerHTML = '<div class="card"><p style="color: var(--text-dim);">No hay ejercicios en el planning. Ve a "Crea tu rutina" para añadir sesiones.</p></div>';
         return;
       }
 
@@ -987,13 +1688,13 @@
             const totalSeries = parseInt(item.series) || 1;
 
             if (!seriesData[key]) {
-              seriesData[key] = { previo: null, easySuggested: false, exerciseEasy: false, skipped: false, sets: Array(totalSeries).fill({ weight: '', reps: '', done: false }) };
+              seriesData[key] = { previo: null, easySuggested: false, exerciseEasy: false, sets: Array.from({ length: totalSeries }, () => ({ weight: '', reps: '', done: false })) };
             }
 
-            const isSkipped = seriesData[key].skipped || false;
-            let completedCount = seriesData[key].sets.filter(s => s.done).length;
+            let completedCount = seriesData[key].sets.slice(0, totalSeries).filter(s => s.done).length;
+            const allSeriesDone = completedCount === totalSeries;
             const card = document.createElement('div');
-            card.className = `exercise-card ${isSkipped ? 'skipped' : ''}`;
+            card.className = 'exercise-card';
 
             let prevText = seriesData[key].previo 
               ? `Último registro: ${seriesData[key].previo.weight} kg × ${seriesData[key].previo.reps} reps (${seriesData[key].previo.fecha})`
@@ -1038,7 +1739,7 @@
                 <div class="exercise-tools">
                   ${btnUp}
                   ${btnDown}
-                  <button class="btn-ex-tool btn-skip-ex ${isSkipped ? 'skipped' : ''}" onclick="toggleSaltarEjercicio('${key}')" title="Marcar como no disponible / saltar">❌</button>
+                  <button class="btn-ex-tool btn-check-all-ex ${allSeriesDone ? 'all-done' : ''}" onclick="toggleTodasLasSeriesEjercicio('${key}', ${totalSeries})" title="Marcar o desmarcar todas las series">✓</button>
                   <button class="btn-ex-tool btn-header-easy ${isEasyMarked ? 'easy' : ''}" onclick="toggleExerciseEasy('${key}')" title="Marcar con soltura para subir peso">💪</button>
                   ${btnDel}
                 </div>
@@ -1099,7 +1800,6 @@
 
       ejercicios.forEach(item => {
         const key = `${item.dia}_${item.ejercicio}`.replace(/\s+/g, '_');
-        if (seriesData[key]?.skipped) return;
 
         const sets = seriesData[key]?.sets || [];
         let maxPesoSet = null;
@@ -1214,7 +1914,15 @@
       }
     }
 
+    function esMesMinimoCalendario(año, mes) {
+      return año === MIN_CAL_AÑO && mes === MIN_CAL_MES;
+    }
+
     function cambiarMesCal(delta) {
+      const nuevoMesTotal = calAño * 12 + calMes + delta;
+      const minMesTotal = MIN_CAL_AÑO * 12 + MIN_CAL_MES;
+      if (nuevoMesTotal < minMesTotal) return;
+
       calMes += delta;
       if (calMes > 11) { calMes = 0; calAño++; }
       else if (calMes < 0) { calMes = 11; calAño--; }
@@ -1246,8 +1954,10 @@
     function renderizarCalendarioActividad() {
       const container = document.getElementById('actividad-container');
       const title = document.getElementById('cal-month-year-title');
+      const btnPrev = document.getElementById('btn-prev-month');
       container.innerHTML = '';
       title.innerText = `${NOMBRES_MESES[calMes]} ${calAño}`;
+      if (btnPrev) btnPrev.disabled = esMesMinimoCalendario(calAño, calMes);
 
       const primerDia = new Date(calAño, calMes, 1).getDay();
       const totalDias = new Date(calAño, calMes + 1, 0).getDate();
@@ -1311,7 +2021,8 @@
       container.innerHTML = '';
 
       let ano = anoSeleccionado ? parseInt(anoSeleccionado) : (selectAno ? parseInt(selectAno.value) : 2026);
-      const mesInicio = 10; // Noviembre (índice 10)
+      if (ano < MIN_CAL_AÑO) ano = MIN_CAL_AÑO;
+      const mesInicio = MIN_CAL_MES; // Noviembre (índice 10)
 
       for (let i = 0; i < 12; i++) {
         let mes = (mesInicio + i) % 12;
